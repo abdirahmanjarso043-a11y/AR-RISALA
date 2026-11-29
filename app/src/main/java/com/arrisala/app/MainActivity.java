@@ -44,11 +44,6 @@ public class MainActivity extends Activity {
                     "addBilingual();" +
                     "})();";
                 view.evaluateJavascript(script, null);
-                // Native fallback: dismiss the welcome overlay even if the page's own timer fails.
-                view.postDelayed(() -> view.evaluateJavascript(
-                    "(function(){var s=document.getElementById('risala-splash');if(s){s.classList.add('hidden');window.setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},700);}})();",
-                    null
-                ), 3000);
             }
         });
         setContentView(webView);

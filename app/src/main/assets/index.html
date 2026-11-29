@@ -23,6 +23,7 @@ p{line-height:1.55}.muted{color:var(--muted);font:13px Arial,sans-serif}
 .arabic{font-size:25px;line-height:1.9;text-align:right;color:#244c3b}
 .search{width:100%;padding:13px;border:1px solid #d8d0bf;border-radius:12px;font-size:16px;margin:8px 0 12px}
 footer{text-align:center;padding:20px;color:#6f786f;font:12px Arial,sans-serif}
+.surah-reader{position:fixed!important;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;background:#f5f1e6;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);margin:0!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}.surah-reader .reader-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 0;background:#f5f1e6ee;border-bottom:1px solid #d9cfb8}.surah-reader .reader-top h2{flex:1;margin:0;font-size:20px}.surah-reader .reader-back{border:0;border-radius:22px;padding:11px 16px;background:#102b24;color:#fff;font-weight:bold}.surah-reader .reader-content{max-width:760px;margin:0 auto;padding:14px 0 40px}.surah-reader .reader-content .arabic{font-size:29px;line-height:2.15;padding:12px 4px}.surah-reader .reader-content .item{padding:18px 0}.surah-reader .reader-content p{font-size:17px;line-height:1.8}
 
 #risala-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:28px 22px;background:radial-gradient(ellipse at 50% 72%,#2b7650 0%,#0d392b 42%,#031b16 100%);color:#f8e5a5;text-align:center;transition:opacity .65s ease,visibility .65s ease}
 #risala-splash:before{content:"";position:absolute;inset:12px;border:2px solid #c9a653;border-radius:48% 48% 22px 22px;box-shadow:inset 0 0 0 7px #c9a65322,0 0 28px #d7b75a33;pointer-events:none}
@@ -315,10 +316,17 @@ function getBookmarks(){try{return JSON.parse(localStorage.getItem('ar_risala_bo
 function bookmarkItem(item){const items=getBookmarks();if(!items.some(x=>x.id===item.id)){items.unshift(item);try{localStorage.setItem('ar_risala_bookmarks',JSON.stringify(items))}catch(e){alert('Storage is full')}}alert('Saved to My Bookmarks')}
 function removeBookmark(id){try{localStorage.setItem('ar_risala_bookmarks',JSON.stringify(getBookmarks().filter(x=>x.id!==id)))}catch(e){}renderBookmarks()}
 function renderBookmarks(){const target=document.getElementById('saved-list');if(!target)return;const items=getBookmarks();target.innerHTML=items.length?items.map(x=>'<div class="item"><h3>'+x.title+'</h3><p>'+x.body+'</p><p class="muted">'+x.source+'</p><button class="back" onclick="removeBookmark(\''+x.id+'\')">Remove</button></div>').join(''):'<p class="muted">No bookmarks yet. Save a verse or Hadith while reading.</p>'}
+function closeSurah(){
+ const d=document.getElementById('surah-detail');
+ if(d){d.classList.remove('surah-reader');d.innerHTML='';}
+ const list=document.getElementById('surah-list');
+ if(list)list.scrollIntoView({behavior:'smooth',block:'start'});
+}
 function renderSurah(n,data){
  const d=document.getElementById('surah-detail');
- d.innerHTML='<div class="item"><h3>Surah '+n+': '+data.name+'</h3><p class="muted">Arabic text: Uthmani script • English translation: Sahih International • Source: AlQuran Cloud</p>'+data.verses.map((v,i)=>'<div class="item"><div class="arabic">'+v[0]+' <span class="muted">۞ '+(i+1)+'</span></div><p>'+v[1]+'</p><button class="back" onclick="bookmarkItem({id:\'quran_'+n+'_'+(i+1)+'\',title:\'Surah '+n+' • Ayah '+(i+1)+'\',body:\''+v[0]+' — '+v[1]+'\',source:\'Qur’an • '+data.name+'\'})">☆ Save verse</button></div>').join('')+'</div>';
- d.scrollIntoView({behavior:"smooth",block:"start"});
+ d.classList.add('surah-reader');
+ d.innerHTML='<div class="reader-top"><button class="reader-back" onclick="closeSurah()">← Back</button><h2>Surah '+n+': '+escHadith(data.name)+'</h2></div><div class="reader-content"><p class="muted">Arabic text: Uthmani script • English translation: Sahih International • Source: AlQuran Cloud</p>'+data.verses.map((v,i)=>'<div class="item"><div class="arabic">'+escHadith(v[0])+' <span class="muted">۞ '+(i+1)+'</span></div><p>'+escHadith(v[1])+'</p><button class="back" onclick="bookmarkItem({id:\'quran_'+n+'_'+(i+1)+'\',title:\'Surah '+n+' • Ayah '+(i+1)+'\',body:\''+escHadith(v[0]).replace(/'/g,'&#39;')+' — '+escHadith(v[1]).replace(/'/g,'&#39;')+'\',source:\'Qur’an • '+escHadith(data.name)+'\'})">☆ Save verse</button></div>').join('')+'</div>';
+ d.scrollTop=0;
 }
 const HADITH_COLLECTIONS=[{id:'bukhari',name:'Sahih al-Bukhari'},{id:'muslim',name:'Sahih Muslim'},{id:'abudawud',name:'Sunan Abi Dawud'},{id:'tirmidhi',name:"Jami at-Tirmidhi"},{id:'nasai',name:"Sunan an-Nasa'i"},{id:'ibnmajah',name:'Sunan Ibn Majah'}];
 let hadithDbPromise;

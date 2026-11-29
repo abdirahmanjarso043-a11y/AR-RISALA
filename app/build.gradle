@@ -1,1 +1,21 @@
-plugins {\n    id 'com.android.application'\n}\n\nandroid {\n    namespace 'com.arrisala.app'\n    compileSdk 35\n\n    defaultConfig {\n        applicationId 'com.arrisala.app'\n        minSdk 23\n        targetSdk 35\n        versionCode 2\n        versionName '1.0.1'\n    }\n}\n
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.arrisala.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.arrisala.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 3
+        versionName '1.0.2'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

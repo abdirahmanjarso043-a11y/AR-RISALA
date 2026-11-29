@@ -25,17 +25,6 @@ p{line-height:1.55}.muted{color:var(--muted);font:13px Arial,sans-serif}
 footer{text-align:center;padding:20px;color:#6f786f;font:12px Arial,sans-serif}
 .surah-reader{position:fixed!important;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;background:#f5f1e6;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);margin:0!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}.surah-reader .reader-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 0;background:#f5f1e6ee;border-bottom:1px solid #d9cfb8}.surah-reader .reader-top h2{flex:1;margin:0;font-size:20px}.surah-reader .reader-back{border:0;border-radius:22px;padding:11px 16px;background:#102b24;color:#fff;font-weight:bold}.surah-reader .reader-content{max-width:760px;margin:0 auto;padding:14px 0 40px}.surah-reader .reader-content .arabic{font-size:29px;line-height:2.15;padding:12px 4px}.surah-reader .reader-content .item{padding:18px 0}.surah-reader .reader-content p{font-size:17px;line-height:1.8}
 
-#risala-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:28px 22px;background:radial-gradient(ellipse at 50% 72%,#2b7650 0%,#0d392b 42%,#031b16 100%);color:#f8e5a5;text-align:center;transition:opacity .65s ease,visibility .65s ease}
-#risala-splash:before{content:"";position:absolute;inset:12px;border:2px solid #c9a653;border-radius:48% 48% 22px 22px;box-shadow:inset 0 0 0 7px #c9a65322,0 0 28px #d7b75a33;pointer-events:none}
-#risala-splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.splash-inner{position:relative;z-index:1;max-width:440px}
-.splash-ornament{font-size:34px;color:#e8cb78;letter-spacing:8px}
-.splash-crescent{font-size:64px;line-height:1.2;margin:12px 0;color:#f6d77c;text-shadow:0 0 24px #ffdf80}
-.splash-mosque{width:min(82vw,340px);height:170px;margin:0 auto 12px;display:block;filter:drop-shadow(0 5px 12px #e7c15a55)}
-.splash-title{font-size:clamp(34px,9vw,48px);font-weight:700;letter-spacing:4px;color:#f4d77f;text-shadow:0 2px 0 #684b19,0 0 20px #d8b45b66;margin:8px 0}
-.splash-tagline{font-size:15px;line-height:1.6;color:#fff4d2;margin:12px auto 22px;max-width:330px}
-.splash-motto{display:inline-block;border:1px solid #d8b85f;border-radius:24px;padding:9px 22px;color:#f6dda0;letter-spacing:1px;font:600 12px Arial,sans-serif}
-.splash-loading{margin-top:26px;color:#d9c58e;font:11px Arial,sans-serif;letter-spacing:2px}
 .splash-loading:after{content:"";display:block;width:90px;height:2px;margin:10px auto;background:linear-gradient(90deg,transparent,#f4d77f,transparent);animation:splashPulse 1.2s infinite}
 @keyframes splashPulse{50%{opacity:.25;transform:scaleX(.65)}}
 
@@ -43,27 +32,6 @@ footer{text-align:center;padding:20px;color:#6f786f;font:12px Arial,sans-serif}
 </head>
 <body>
 
-<div id="risala-splash" role="status" aria-label="AR-RISALA welcome screen">
- <div class="splash-inner">
-  <div class="splash-ornament">✦ ۞ ✦</div>
-  <div class="splash-crescent">☾</div>
-  <svg class="splash-mosque" viewBox="0 0 360 180" role="img" aria-label="Golden mosque illustration">
-   <g fill="none" stroke="#e9c96f" stroke-width="3" stroke-linejoin="round">
-    <path d="M28 160V78h20V160M312 160V78h20V160M20 78h36l-18-34zM304 78h36l-18-34z"/>
-    <path d="M80 160V118q0-72 100-100 100 28 100 100v42z" fill="#174b36"/>
-    <path d="M128 160v-35q0-52 52-52t52 52v35" fill="#0b2d23"/>
-    <path d="M150 73q30-44 60 0M180 29V12m-8 0h16"/>
-    <path d="M65 160h230M92 160v-22q0-13 12-13t12 13v22M244 160v-22q0-13 12-13t12 13v22"/>
-    <path d="M180 8l-6 8h12z" fill="#e9c96f"/>
-   </g>
-   <g fill="#f7dfa0"><circle cx="180" cy="105" r="4"/><circle cx="103" cy="105" r="3"/><circle cx="257" cy="105" r="3"/></g>
-  </svg>
-  <div class="splash-title">AR-RISALA</div>
-  <div class="splash-tagline">An Islamic App for Authentic Hadith, Qur’an Guidance and Islamic Knowledge</div>
-  <div class="splash-motto">KNOWLEDGE • FAITH • GUIDANCE</div>
-  <div class="splash-loading">WELCOME · ASSALAMU ALAIKUM</div>
- </div>
-</div>
 
 <header><div class="brand">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><h1>AR-RISALA</h1><div class="owner">Created by Abdirahman Jarso Tari (Abjata) • Knowledge • Faith • Guidance</div><p>A place to learn the Qur’an, authentic Hadith and the lives of the Companions.</p></header>
 <nav id="nav"><button class="active" data-tab="home">Home</button><button data-tab="quran">Qur’an</button><button data-tab="hadith">Hadith</button><button data-tab="sahaba">Sahaba</button><button data-tab="saved">Saved</button><button data-tab="about">About</button></nav>
@@ -501,12 +469,6 @@ async function loadHadith(){
 function filterList(q,id){document.querySelectorAll('#'+id+' .item').forEach(el=>el.style.display=el.textContent.toLowerCase().includes(q.toLowerCase())?'':'none')}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));show('home');
 
-(function(){
- const splash=document.getElementById('risala-splash');
- if(!splash)return;
- window.setTimeout(function(){splash.classList.add('hidden');},2800);
- window.setTimeout(function(){if(splash.parentNode)splash.parentNode.removeChild(splash);},3600);
-})();
 
 </script>
 </body></html>

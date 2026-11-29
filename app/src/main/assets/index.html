@@ -6,15 +6,15 @@
 <title>AR-RISALA</title>
 <style>
 :root{--bg:#f5f1e6;--green:#102b24;--gold:#c7a65a;--ink:#18251f;--muted:#66736b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
-header{padding:30px 22px 24px;background:linear-gradient(145deg,#102b24,#1e4938);color:#fff;border-radius:0 0 28px 28px}
+*{box-sizing:border-box}body{margin:0;background-color:#102b24;background-image:radial-gradient(ellipse at 15% 10%,#c7a65a22 0 2px,transparent 3px),radial-gradient(ellipse at 85% 25%,#c7a65a18 0 2px,transparent 3px),repeating-linear-gradient(45deg,transparent 0 22px,#c7a65a0b 23px 24px,transparent 25px 46px),linear-gradient(160deg,#102b24,#173c30 48%,#102b24);background-attachment:fixed;color:var(--ink);font-family:Georgia,serif}
+header{padding:30px 22px 24px;background:linear-gradient(145deg,#102b24ed,#1e4938eF),repeating-linear-gradient(45deg,transparent 0 18px,#d8bd6920 19px 20px,transparent 21px 38px);color:#fff;border:1px solid #c7a65a66;border-top:0;border-radius:0 0 28px 28px;box-shadow:0 10px 35px #0005}
 .brand{color:#e3c77e;letter-spacing:4px;font:700 12px Arial,sans-serif}
 h1{font-size:32px;margin:12px 0 5px}.owner{font:13px Arial,sans-serif;color:#d8e2da}
 header p{color:#e1e9e2;line-height:1.5;margin-bottom:0}
 nav{display:flex;gap:8px;overflow:auto;padding:16px 14px}
 nav button,.back{border:0;border-radius:22px;padding:11px 15px;background:#e5ddc9;color:var(--green);font-weight:bold;white-space:nowrap}
 nav button.active{background:var(--green);color:white}
-main{padding:4px 16px 28px;max-width:760px;margin:auto}
+main{padding:4px 16px 28px;max-width:760px;margin:auto}main>.panel{backdrop-filter:blur(5px)}
 .panel{background:#fffdf8;border:1px solid #e7dfce;border-radius:18px;padding:18px;margin:10px 0;box-shadow:0 5px 18px #253a2510}
 h2{color:var(--green);margin:4px 0 10px}h3{margin:0 0 6px;color:#284d3d}
 p{line-height:1.55}.muted{color:var(--muted);font:13px Arial,sans-serif}
@@ -404,6 +404,21 @@ async function searchSavedHadith(query){
  target.innerHTML=found.length?found.map(r=>'<article class="item"><h3>'+escHadith(r.reference)+'</h3><p class="muted">'+escHadith(r.chapter)+' • Grade: '+escHadith(r.grade?.label||'Not supplied')+(r.grade?.grader?' — '+escHadith(r.grade.grader):'')+(r.status==='under_review'?' • Under review':'')+'</p><div class="arabic">'+escHadith(r.arabic)+'</div><p><a href="'+escHadith(r.canonical)+'" target="_blank" rel="noopener">Open original source record</a></p></article>').join(''):'<p class="muted">No saved records yet for this collection. Build the library while connected.</p>';
  }catch(e){target.innerHTML='<p class="muted">Offline library storage is not available in this browser.</p>';}
 }
+async function fetchHadithTranslation(book,number,language){
+ const edition=(language==='en'?'eng':'swa')+'-'+book;
+ const path=edition+'/'+number+'.json';
+ const mirrors=['https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/','https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/'];
+ for(const base of mirrors){
+  try{
+   const response=await fetch(base+path);
+   if(!response.ok)continue;
+   const payload=await response.json();
+   const item=payload.hadiths?.find(x=>String(x.hadithnumber)===String(number)&&typeof x.text==='string'&&x.text.trim());
+   if(item)return item.text;
+  }catch(e){/* try the next source mirror */}
+ }
+ return null;
+}
 async function loadHadith(){
  const book=document.getElementById('hadith-book').value;
  const number=Number(document.getElementById('hadith-number').value);
@@ -418,7 +433,10 @@ async function loadHadith(){
   if(!h||h.status!=='ok'||!h.arabic)throw new Error('This reference is not available in the source.');
   const grade=h.grade&&h.grade.label?h.grade.label:'Not supplied';
   const chapter=h.chapter&&h.chapter.title?h.chapter.title:'Chapter not supplied';
-  box.innerHTML='<h3>'+escHadith(h.reference)+'</h3><p class="muted">'+escHadith(chapter)+'</p><div class="arabic">'+escHadith(h.arabic)+'</div><p><strong>Grade:</strong> '+escHadith(grade)+(h.grade&&h.grade.grader?' — '+escHadith(h.grade.grader):'')+'</p><p class="muted">Source edition: '+escHadith(h.source&&h.source.edition?h.source.edition:'not supplied')+'</p><p><a href="'+escHadith(h.canonical)+'" target="_blank" rel="noopener">Open source record</a></p>';
+  box.innerHTML='<h3>'+escHadith(h.reference)+'</h3><p class="muted">'+escHadith(chapter)+'</p><div class="arabic">'+escHadith(h.arabic)+'</div><p class="muted">Arabic original</p><p>Loading English and Kiswahili translations where the source edition provides them…</p>';
+  const translations=await Promise.all([fetchHadithTranslation(book,number,'en'),fetchHadithTranslation(book,number,'sw')]);
+  const english=translations[0],kiswahili=translations[1];
+  box.innerHTML='<h3>'+escHadith(h.reference)+'</h3><p class="muted">'+escHadith(chapter)+'</p><div class="arabic">'+escHadith(h.arabic)+'</div><p class="muted">Arabic original</p><div class="item"><h3>English</h3><p>'+ (english?escHadith(english):'English translation is not available in the selected source edition yet.')+'</p></div><div class="item"><h3>Kiswahili</h3><p>'+ (kiswahili?escHadith(kiswahili):'Tafsiri ya Kiswahili haipatikani katika chanzo hiki kwa sasa.')+'</p></div><p><strong>Grade:</strong> '+escHadith(grade)+(h.grade&&h.grade.grader?' — '+escHadith(h.grade.grader):'')+'</p><p class="muted">Source edition: '+escHadith(h.source&&h.source.edition?h.source.edition:'not supplied')+'</p><p><a href="'+escHadith(h.canonical)+'" target="_blank" rel="noopener">Open Arabic source record</a></p>';
   try{localStorage.setItem('ar_risala_'+offlineKey,JSON.stringify(box.innerHTML));}catch(e){}
   const saveButton=document.createElement('button');saveButton.className='back';saveButton.textContent='☆ Save Hadith';saveButton.onclick=()=>bookmarkItem({id:'hadith_'+book+'_'+number,title:h.reference||('Hadith '+number),body:h.arabic,source:'Hadith collection: '+book+' • Grade: '+grade});box.appendChild(saveButton);
  }catch(e){box.innerHTML='<p>That number could not be loaded. Check the number or choose another collection.</p><button class="back" onclick="loadHadith()">Try again</button>';}

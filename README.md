@@ -2,7 +2,7 @@
 
 **Knowledge • Faith • Guidance**
 
-An Android Islamic learning app by **Abdirahman Jarso (Abjata)**.
+An Android Islamic learning app by **Abdirahman Jarso Tari**.
 
 ## Current working features
 

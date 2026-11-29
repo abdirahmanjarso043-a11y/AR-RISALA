@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Crescent -->
+    <path android:fillColor="#FFD76A" android:pathData="M69,9 C53,11 44,27 49,42 C53,55 67,62 80,57 C68,68 48,64 40,49 C31,31 44,10 63,8 Z"/>
+    <path android:fillColor="#FFF0B0" android:pathData="M83,18 L85,23 L90,25 L85,27 L83,32 L81,27 L76,25 L81,23 Z"/>
+    <path android:fillColor="#FFF0B0" android:pathData="M27,25 L29,29 L33,31 L29,33 L27,37 L25,33 L21,31 L25,29 Z"/>
+    <!-- Mosque minarets -->
+    <path android:fillColor="#E8B94F" android:pathData="M17,48 L22,39 L27,48 L27,75 L17,75 Z"/>
+    <path android:fillColor="#F8D77C" android:pathData="M19,44 L22,37 L25,44 Z"/>
+    <path android:fillColor="#E8B94F" android:pathData="M81,48 L86,39 L91,48 L91,75 L81,75 Z"/>
+    <path android:fillColor="#F8D77C" android:pathData="M83,44 L86,37 L89,44 Z"/>
+    <path android:fillColor="#FFF0B0" android:pathData="M21,51 L23,51 L23,68 L21,68 Z M85,51 L87,51 L87,68 L85,68 Z"/>
+    <!-- Main mosque and dome -->
+    <path android:fillColor="#DDAA3F" android:pathData="M29,68 C29,56 39,47 54,47 C69,47 79,56 79,68 L79,79 L29,79 Z"/>
+    <path android:fillColor="#F8D77C" android:pathData="M39,58 C39,47 46,39 54,36 C62,39 69,47 69,58 Z"/>
+    <path android:fillColor="#FFE7A0" android:pathData="M52,34 L54,29 L56,34 Z"/>
+    <path android:fillColor="#DDAA3F" android:pathData="M51,31 L54,26 L57,31 Z"/>
+    <path android:fillColor="#FFF1C2" android:pathData="M50,65 C50,59 58,59 58,65 L58,79 L50,79 Z"/>
+    <path android:fillColor="#FFF1C2" android:pathData="M36,66 C36,61 42,61 42,66 L42,73 L36,73 Z M66,66 C66,61 72,61 72,66 L72,73 L66,73 Z"/>
+    <!-- Open Quran -->
+    <path android:fillColor="#8B4D1F" android:pathData="M20,82 C31,76 43,78 54,84 C65,78 77,76 88,82 L88,94 C76,89 65,90 54,97 C43,90 32,89 20,94 Z"/>
+    <path android:fillColor="#FFF0C5" android:pathData="M23,82 C34,78 44,81 53,86 L53,93 C43,88 33,86 23,89 Z M55,86 C64,81 74,78 85,82 L85,89 C75,86 65,88 55,93 Z"/>
+    <path android:fillColor="#D7A94B" android:pathData="M53,84 L55,84 L55,96 L53,96 Z"/>
+    <!-- gold page lines -->
+    <path android:fillColor="#B88A32" android:pathData="M28,83 L46,86 L46,87 L28,84 Z M28,86 L46,89 L46,90 L28,87 Z M62,86 L80,83 L80,84 L62,87 Z M62,89 L80,86 L80,87 L62,90 Z"/>
+</vector>
